@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clinical-trial-ai-api
+    working_dir: /app
+    command: uvicorn clinical_trial_ai.backend.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./clinical_trial_ai/backend/.env
+    environment:
+      - TOKENIZERS_PARALLELISM=false
+      # Optional overrides (uncomment to set via compose instead of .env)
+      # - LLM_PROVIDER=openrouter
+      # - OPENROUTER_API_KEY=
+      # - PERPLEXITY_API_KEY=
+      # - VECTORDB_HOST=localhost
+      # - VECTORDB_PORT=8000
+    volumes:
+      - ./:/app:delegated
+      - app-embedding-cache:/app/clinical_trial_ai/backend/model_cache
+      - app-storage:/app/clinical_trial_ai/backend/storage
+      - app-vector:/app/clinical_trial_ai/backend/data
+    restart: unless-stopped
+
+volumes:
+  app-embedding-cache:
+  app-storage:
+  app-vector:
+
+

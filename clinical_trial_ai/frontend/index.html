@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clinical Trials AI Assistant</title>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/styles.css"/>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">🧬</div>
+          <h2>Clinical Trials AI</h2>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-panel="chat">
+          <span class="nav-icon">💬</span>
+          <span class="nav-text">Chat</span>
+        </button>
+        <button class="nav-item" data-panel="analytics">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Analytics</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Chat Panel -->
+      <section id="chat-panel" class="panel active">
+        <header class="panel-header">
+          <h3>AI Assistant</h3>
+          <p class="panel-description">Your intelligent companion for clinical trials analysis</p>
+        </header>
+
+        <div class="chat-container">
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="typing-text">AI is typing...</span>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="chat-input"
+              class="form-control chat-input"
+              placeholder="Ask about clinical trials, safety data, enrollment..."
+              autocomplete="off"
+            />
+
+            <!-- Hidden file input -->
+            <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.xlsx,.txt" hidden/>
+
+            <!-- Attach button -->
+            <button id="attach-btn" class="btn btn--primary attach-button" title="Attach Documents">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66L9.64 16.2a2 2 0 0 1-2.83-2.83l8.49-8.4"></path>
+              </svg>
+            </button>
+
+            <!-- Send button -->
+            <button id="send-btn" class="btn btn--primary send-button">
+              <span>Send</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22,2 15,22 11,13 2,9 22,2"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <!-- File Preview -->
+          <div id="file-preview" class="file-preview" hidden>
+            <div class="file-preview-header">
+              <span class="file-preview-title">Attached Files:</span>
+              <button id="clear-files" class="clear-files-btn">Clear All</button>
+            </div>
+            <div id="attached-files-list" class="attached-files-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hidden Document Upload Panel -->
+      <section id="documents-panel" class="panel">
+        <header class="panel-header">
+          <h3>Document Upload</h3>
+          <p class="panel-description">Upload and manage your clinical trial documents</p>
+        </header>
+
+        <div class="upload-container">
+          <div class="upload-area" id="upload-area">
+            <div class="upload-icon">📎</div>
+            <h4>Drop files here or click to browse</h4>
+            <p>Supported formats: PDF, DOC, XLSX, TXT</p>
+            <input type="file" id="file-input-alt" multiple accept=".pdf,.doc,.docx,.xlsx,.txt" hidden/>
+          </div>
+          <div id="file-list" class="file-list"></div>
+        </div>
+      </section>
+
+      <!-- Analytics Panel -->
+      <section id="analytics-panel" class="panel">
+        <header class="panel-header">
+          <h3>Clinical Trial Analytics</h3>
+          <p class="panel-description">Overview of trials by phase</p>
+        </header>
+
+        <div class="analytics-container">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4>Trials by Phase</h4>
+              <span class="total-trials">Total: 41 trials</span>
+            </div>
+            <div class="chart-container" style="height: 400px;">
+              <canvas id="trials-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">Phase I Trials</div></div>
+            <div class="stat-card"><div class="stat-value">19</div><div class="stat-label">Phase II Trials</div></div>
+            <div class="stat-card"><div class="stat-value">7</div><div class="stat-label">Phase III Trials</div></div>
+            <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Phase IV Trials</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+
+  <!-- App Logic -->
+  <script src="/static/app.js"></script>
+</body>
+</html>

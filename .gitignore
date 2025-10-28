@@ -1,0 +1,7 @@
+model_cache/
+embeddings_trials/
+embeddings/
+_pycache__
+.env
+data/
+
